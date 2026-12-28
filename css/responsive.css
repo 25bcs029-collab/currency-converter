@@ -1,0 +1,39 @@
+/* ==========================================================
+   responsive.css – media queries ONLY.
+   The base styles in style.css are for phones (375px).
+   Here we add changes for bigger screens.
+   ========================================================== */
+
+/* Tablets and up */
+@media (min-width: 768px) {
+  .menu-btn { display: none; }
+  .nav {
+    display: flex; flex-direction: row; gap: 0.25rem;
+    position: static; padding: 0; background: none; box-shadow: none;
+  }
+  .card { padding: 1.75rem; }
+  .stats { grid-template-columns: repeat(4, 1fr); }
+  .trend-canvas { height: 340px; }
+  .contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+}
+
+/* Laptops – converter on the left, chart on the right */
+@media (min-width: 1024px) {
+  .converter-layout { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: stretch; }
+  .contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+  .sparkle-left { left: 12%; width: 4rem; }
+  .sparkle-right { right: 14%; width: 3rem; }
+  .footer-inner { grid-template-columns: 1fr auto; align-items: center; }
+}
+
+/* Big desktops */
+@media (min-width: 1440px) {
+  :root { --max-width: 78rem; }
+  .hero h1 { font-size: 5rem; }
+}
+
+/* People who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

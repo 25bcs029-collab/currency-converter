@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact – Lilac Exchange</title>
+  <meta name="description" content="Send a message to the creator of Lilac Exchange.">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="../index.html">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#6b4fd3"/>
+          <path d="M12 15h16m0 0-4-4m4 4-4 4M28 25H12m0 0 4-4m-4 4 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Lilac Exchange
+      </a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../index.html">Convert</a>
+        <a href="../pages/trends.html">Trends</a>
+        <a href="../pages/watchlist.html">Watchlist</a>
+        <a href="../pages/history.html">History</a>
+        <a href="../pages/contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container page-head">
+      <h1>Contact <span class="highlight">me</span></h1>
+      <p>Questions, feedback or ideas? Send a message and it will arrive straight in my inbox.</p>
+    </section>
+
+    <section class="section container" aria-label="Contact form">
+      <div class="contact-layout">
+        <form class="card contact-form" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="c-name">Your name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name" aria-describedby="c-name-error">
+            <p class="error" id="c-name-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="c-email">Your email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" aria-describedby="c-email-error">
+            <p class="error" id="c-email-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="c-subject">Subject <span class="optional">(optional)</span></label>
+            <input id="c-subject" name="subject" type="text" maxlength="100">
+            <p class="error" id="c-subject-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message" rows="6" maxlength="2000" aria-describedby="c-message-error"></textarea>
+            <p class="error" id="c-message-error" hidden></p>
+          </div>
+          <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn primary" id="send-btn">Send message</button>
+          <p class="form-status" id="form-status" role="status" hidden></p>
+          <a class="btn ghost" id="mailto-btn" href="mailto:25bcs029@kgcas.com" hidden>Open in my email app instead</a>
+        </form>
+
+        <aside class="card contact-info">
+          <h2>Prefer email?</h2>
+          <p>You can also write directly to:</p>
+          <p><a class="email-link" id="email-link" href="mailto:25bcs029@kgcas.com">25bcs029@kgcas.com</a></p>
+          <p class="muted">I usually reply within a couple of days.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Lilac Exchange</strong>
+        <p>Rates are indicative only and are not financial advice. Real bank or card rates will differ.</p>
+      </div>
+      <p>Live rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a> · Trend data from <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a> (European Central Bank).</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/contact.js"></script>
+</body>
+</html>

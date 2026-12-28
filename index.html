@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lilac Exchange – simple currency converter</title>
+  <meta name="description" content="Convert between more than 40 currencies with live exchange rates, a trend chart, a watchlist and a history.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to the content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#6b4fd3"/>
+          <path d="M12 15h16m0 0-4-4m4 4-4 4M28 25H12m0 0 4-4m-4 4 4 4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Lilac Exchange
+      </a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Convert</a>
+        <a href="pages/trends.html">Trends</a>
+        <a href="pages/watchlist.html">Watchlist</a>
+        <a href="pages/history.html">History</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="hero">
+      <svg class="sparkle sparkle-left" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 5C52 35 65 48 95 50C65 52 52 65 50 95C48 65 35 52 5 50C35 48 48 35 50 5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="sparkle sparkle-right" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 5C52 35 65 48 95 50C65 52 52 65 50 95C48 65 35 52 5 50C35 48 48 35 50 5Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+
+      <h1>Currency conversion, <span class="highlight">made simple</span></h1>
+      <p>Check exchange rates, convert between dozens of currencies, and keep an eye on the pairs you care about.</p>
+      <div class="hero-buttons">
+        <a class="btn primary" id="start-btn" href="#converter">Start converting</a>
+        <a class="btn text" href="pages/trends.html">See trends →</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong id="stat-count">43</strong><span>currencies</span></li>
+        <li><strong>3</strong><span>trend ranges</span></li>
+        <li><strong>Offline</strong><span>ready</span></li>
+      </ul>
+    </section>
+
+    <section class="section container" id="converter" aria-labelledby="converter-title">
+      <div class="section-head center">
+        <h2 id="converter-title">Currency converter</h2>
+        <p class="muted">Pick two currencies, type an amount, and watch the rate move.</p>
+      </div>
+
+      <div class="converter-layout">
+        <div class="card converter" id="converter-card">
+          <div class="banner" id="banner" role="status" hidden></div>
+        <div class="status-row">
+          <span class="pill pill-loading" id="status-pill"><span class="dot"></span><span id="status-text">Fetching rates…</span></span>
+          <button type="button" class="link-btn" id="refresh-btn">Refresh</button>
+        </div>
+
+          <label class="field-label" for="amount">Amount</label>
+          <div class="amount-wrap">
+            <span class="amount-symbol" id="amount-symbol" aria-hidden="true">$</span>
+            <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="amount-error">
+          </div>
+          <p class="error" id="amount-error" role="alert" hidden></p>
+
+          <div class="chips" id="chips" role="group" aria-label="Quick amounts">
+            <button type="button" class="chip" data-amount="100">100</button>
+            <button type="button" class="chip" data-amount="500">500</button>
+            <button type="button" class="chip" data-amount="1000">1,000</button>
+            <button type="button" class="chip" data-amount="10000">10,000</button>
+          </div>
+
+          <div class="pair">
+            <div>
+              <span class="field-label">From</span>
+              <div class="picker" id="from-picker"></div>
+            </div>
+            <button type="button" class="swap-btn" id="swap-btn" aria-label="Swap the two currencies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4M7 4 3 8M7 4l4 4M17 4v16M17 20l-4-4M17 20l4-4"/></svg></button>
+            <div>
+              <span class="field-label">To</span>
+              <div class="picker" id="to-picker"></div>
+            </div>
+          </div>
+
+          <div class="result" aria-live="polite">
+            <p class="result-label" id="result-label">100 US Dollar equals</p>
+            <p class="result-value" id="result-value">—</p>
+            <p class="rate-line" id="rate-line"></p>
+            <span class="tag" id="custom-tag" hidden>Custom rate</span>
+          </div>
+
+          <div class="custom-rate">
+            <label class="toggle"><input type="checkbox" id="custom-toggle"><span>Use my own rate</span></label>
+            <div class="custom-row" id="custom-row" hidden>
+              <span id="custom-from-label">1 USD =</span>
+              <input id="custom-rate" type="text" inputmode="decimal" autocomplete="off" aria-label="Your own exchange rate" placeholder="e.g. 83.50">
+              <span id="custom-to-label">INR</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn primary" id="save-btn">Save to history</button>
+            <button type="button" class="btn ghost" id="watch-btn" aria-pressed="false">☆ Add to watchlist</button>
+          </div>
+        </div>
+
+        <div class="card quick-card">
+          <div class="quick-head">
+            <h3>Your amount in other currencies</h3>
+            <p class="muted" id="quick-subtitle">Based on 100 USD · tap a currency to convert</p>
+          </div>
+          <ul class="quick-list" id="quick-list"></ul>
+          <a class="link-btn trend-link" href="pages/trends.html">See how this pair has moved →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Lilac Exchange</strong>
+        <p>Rates are indicative only and are not financial advice. Real bank or card rates will differ.</p>
+      </div>
+      <p>Live rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a> · Trend data from <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter</a> (European Central Bank).</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/currencies.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
